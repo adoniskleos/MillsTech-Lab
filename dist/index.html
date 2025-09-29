@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>MillsTech Labs</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div class="desktop" id="desktop">
+  <!-- Carpetas -->
+  <div class="folder" data-locked="true" data-key="finanzas">
+    <img src="https://cdn-icons-png.flaticon.com/512/716/716784.png" alt="folder">
+    <span>Finanzas</span>
+  </div>
+
+  <div class="folder" data-locked="true" data-key="seguridad">
+    <img src="https://cdn-icons-png.flaticon.com/512/716/716784.png" alt="folder">
+    <span>Seguridad</span>
+  </div>
+
+  <div class="folder" data-locked="false" data-folder="silk" data-key="silk-folder">
+    <img src="https://cdn-icons-png.flaticon.com/512/716/716784.png" alt="folder">
+    <span>⌬ Proyecto 𝗦•𝗜•𝗟•𝗞 ⌬</span>
+  </div>
+
+  <div class="folder" data-locked="true" data-key="privado">
+    <img src="https://cdn-icons-png.flaticon.com/512/716/716784.png" alt="folder">
+    <span>Privado</span>
+  </div>
+
+  <!-- Navegador -->
+  <div class="folder" data-app="browser" data-key="browser">
+    <div class="icon-browser">⌬</div>
+    <span>Navegador</span>
+  </div>
+
+  <!-- Acceso directo a E.V.A. -->
+  <div class="folder" data-app="eva" data-key="eva">
+    <div class="icon-eva">E</div>
+    <span>E.V.A.</span>
+  </div>
+</div>
+
+<!-- Barra de tareas -->
+<div class="taskbar" id="taskbar">
+  <div class="taskbar-left">
+    <div class="start-btn">⚙ MillsTech Labs</div>
+    <div class="taskbar-apps" id="taskbar-apps"></div>
+  </div>
+  <div class="taskbar-right">
+    <div id="clock"></div>
+  </div>
+</div>
+
+<!-- Template de ventana -->
+<template id="tpl-window">
+  <div class="window">
+    <div class="window-header">
+      <div class="window-title">Título</div>
+      <div class="window-controls">
+        <button class="min-btn" title="Minimizar">🗕</button>
+        <button class="max-btn" title="Maximizar">🗖</button>
+        <button class="close-btn" title="Cerrar">✕</button>
+      </div>
+    </div>
+    <div class="window-content"></div>
+
+    <!-- Handles para resize (visibles/invisibles para arrastre desde cualquier borde) -->
+    <div class="resize n" data-dir="n"></div>
+    <div class="resize e" data-dir="e"></div>
+    <div class="resize s" data-dir="s"></div>
+    <div class="resize w" data-dir="w"></div>
+    <div class="resize ne" data-dir="ne"></div>
+    <div class="resize se" data-dir="se"></div>
+    <div class="resize nw" data-dir="nw"></div>
+    <div class="resize sw" data-dir="sw"></div>
+  </div>
+</template>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>

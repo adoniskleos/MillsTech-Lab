@@ -1,0 +1,167 @@
+:root{
+  --accent: #00ffff;
+  --bg1: #05050a;
+  --bg2: #0b0f1a;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family: 'Segoe UI', sans-serif;overflow:hidden;color:#fff}
+
+/* Fondo minimalista con logo MillsTech centrado */
+body{
+  background: radial-gradient(circle at 30% 20%, rgba(0,255,255,0.03), transparent 10%),
+              linear-gradient(180deg,var(--bg1),var(--bg2));
+  background-attachment: fixed;
+  cursor: default;
+}
+
+/* Logo grande en el centro del escritorio (sutil) */
+#desktop::before{
+  content: "⌬";
+  position: absolute;
+  top:50%;left:50%;
+  transform: translate(-50%,-50%);
+  font-size:150px;
+  color: rgba(0,255,255,0.06);
+  pointer-events: none;
+}
+
+/* Escritorio */
+#desktop{
+  position: absolute;
+  inset: 0 0 40px 0; /* deja espacio para taskbar */
+  padding: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 120px);
+  gap: 26px;
+  align-content:start;
+}
+
+/* Carpetas */
+.folder{
+  width: 96px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  cursor:pointer;
+  user-select:none;
+}
+.folder img, .icon-browser, .icon-eva{
+  width:64px;height:64px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-size:40px; color:var(--accent);
+  filter: drop-shadow(0 6px 12px rgba(0,255,255,0.05));
+}
+.folder span{font-size:13px;color:var(--accent);font-weight:700;text-align:center}
+
+/* Taskbar */
+#taskbar{
+  position: fixed;
+  left:0;right:0;bottom:0;height:40px;background:rgba(0,0,0,0.85);border-top:1px solid rgba(0,255,255,0.08);
+  display:flex;align-items:center;justify-content:space-between;padding:0 10px;gap:12px;
+}
+.taskbar-left{display:flex;align-items:center;gap:10px}
+.start-btn{background:var(--accent);color:#001;padding:6px 10px;border-radius:6px;font-weight:700;cursor:pointer}
+#taskbar-apps{display:flex;gap:8px;align-items:center}
+.taskbar-app{width:34px;height:34px;border-radius:6px;background:rgba(0,255,255,0.06);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;position:relative}
+.taskbar-app.active{box-shadow:0 0 8px rgba(0,255,255,0.14);background:linear-gradient(180deg, rgba(0,255,255,0.08), rgba(0,255,255,0.02))}
+
+#clock{color:var(--accent);font-weight:600}
+
+/* Ventana */
+.window{
+  position:absolute; top:80px; left:80px; width:560px; height:360px;
+  background: linear-gradient(180deg, rgba(6,6,12,0.98), rgba(10,10,18,0.98));
+  border:1px solid rgba(0,255,255,0.12); border-radius:8px; box-shadow:0 20px 60px rgba(0,0,0,0.6);
+  display:flex;flex-direction:column;overflow:hidden; z-index:10; min-width:200px; min-height:120px;
+}
+
+/* Header */
+.window-header{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:linear-gradient(180deg, rgba(0,255,255,0.03), transparent);cursor:grab;user-select:none}
+.window-header:active{cursor:grabbing}
+.window-title{font-weight:700;color:var(--accent)}
+.window-controls button{background:transparent;border:none;color:#fff;font-size:15px;margin-left:8px;cursor:pointer}
+
+/* Content */
+.window-content{padding:12px;flex:1;overflow:auto;color:#dff; font-family: monospace; white-space: pre-wrap}
+
+/* Resize handles (invisible but large hit area) */
+.resize{position:absolute;background:transparent;z-index:5}
+.resize.n{height:12px;left:8px;right:8px;top:-6px;cursor:n-resize}
+.resize.s{height:12px;left:8px;right:8px;bottom:-6px;cursor:s-resize}
+.resize.e{width:12px;top:8px;bottom:8px;right:-6px;cursor:e-resize}
+.resize.w{width:12px;top:8px;bottom:8px;left:-6px;cursor:w-resize}
+.resize.ne{width:12px;height:12px;right:-6px;top:-6px;cursor:ne-resize}
+.resize.nw{width:12px;height:12px;left:-6px;top:-6px;cursor:nw-resize}
+.resize.se{width:12px;height:12px;right:-6px;bottom:-6px;cursor:se-resize}
+.resize.sw{width:12px;height:12px;left:-6px;bottom:-6px;cursor:sw-resize}
+
+/* Browser faux styles */
+.browser-bar{display:flex;align-items:center;gap:8px;padding:8px;border-bottom:1px solid rgba(0,255,255,0.04);background:rgba(0,0,0,0.25)}
+.browser-tab{background:var(--accent);color:#001;padding:4px 8px;border-radius:4px;font-weight:700}
+.browser-address{flex:1;background:#000;border:1px solid rgba(0,255,255,0.08);color:var(--accent);padding:6px;border-radius:4px;font-family:monospace;font-size:13px}
+
+/* Archivo list */
+.file{padding:8px;border-radius:6px;background:rgba(255,255,255,0.02);margin-bottom:8px;border:1px solid rgba(255,255,255,0.02);cursor:pointer}
+
+/* E.V.A chat elements */
+.eva-messages{display:flex;flex-direction:column;gap:8px;height:320px;overflow:auto;padding:8px}
+.msg{padding:8px;border-radius:8px;max-width:80%}
+.msg.user{align-self:flex-end;background:rgba(0,255,255,0.08);border:1px solid rgba(0,255,255,0.05)}
+.msg.eva{align-self:flex-start;background:rgba(0,0,0,0.25);border:1px solid rgba(0,255,255,0.04)}
+.eva-input{display:flex;gap:8px;padding:8px;border-top:1px solid rgba(0,255,255,0.03)}
+.eva-input input{flex:1;padding:8px;border-radius:6px;border:1px solid rgba(0,255,255,0.06);background:transparent;color:var(--accent)}
+.eva-input button{padding:8px 10px;border-radius:6px;background:var(--accent);color:#001;border:none;cursor:pointer}
+/* Ventana futurista tipo Pokedex */
+.window.silkra {
+  border: 2px solid #00ffff;
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(0,255,255,0.05), rgba(0,255,255,0.15));
+  box-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff inset;
+  color: #0ff;
+  font-family: 'Orbitron', monospace;
+}
+
+/* Header futurista */
+.window.silkra .window-header {
+  background: linear-gradient(90deg, rgba(0,255,255,0.2), rgba(0,255,255,0.05));
+  border-bottom: 1px solid #0ff;
+  box-shadow: 0 0 10px #0ff inset;
+  color: #0ff;
+}
+
+/* Content futurista */
+.window.silkra .window-content {
+  background: rgba(0,0,0,0.3);
+  border: 1px solid #0ff;
+  border-radius: 8px;
+  padding: 12px;
+  line-height: 1.4;
+  box-shadow: inset 0 0 10px #0ff;
+}
+
+/* Separadores tipo holograma */
+.window.silkra .divider {
+  height: 2px;
+  margin: 8px 0;
+  background: linear-gradient(to right, #0ff, #00f, #0ff);
+  box-shadow: 0 0 6px #0ff;
+}
+
+/* Archivos dentro futurista */
+.window.silkra .file {
+  background: rgba(0,255,255,0.05);
+  border: 1px solid #0ff;
+  padding: 6px 10px;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  box-shadow: 0 0 6px #0ff inset;
+  cursor: pointer;
+  font-family: 'Orbitron', monospace;
+}
+
+/* Tipos de texto importantes */
+.window.silkra .important {
+  color: #0ff;
+  font-weight: 700;
+  text-shadow: 0 0 4px #0ff;
+}
